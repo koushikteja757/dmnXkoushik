@@ -1,0 +1,84 @@
+#include <bits/stdc++.h>
+using namespace std;
+
+int main() 
+{
+    vector<int> s(11);
+    for(int i=0;i<13;i++)
+    {
+        cin>>s[i];
+    }
+
+    sort(s.begin(),s.end());
+
+    auto low=lower_bound(s.begin(),s.end(),14);
+    if(low!=s.end() && *low==14)
+        cout<<"YES"<<endl;
+    else
+        cout<<"NO"<<endl; 
+
+    auto po=lower_bound(s.begin(),s.end(),50);
+    if(po!=s.end() && *po==50)
+    cout<<po-s.begin()<<endl;
+    
+    auto low1=lower_bound(s.begin(),s.end(),50);
+    auto up=upper_bound(s.begin(),s.end(),50);
+    cout<<up-low1<<endl;
+
+    auto next = upper_bound(s.begin(),s.end(),50);
+    if(next!=s.end())
+    cout<<*next<<endl;
+
+    cout<<s[0]<<endl;
+    cout<<s[12]<<endl;
+    cout<<s[1]<<endl;
+    cout<<s[11]<<endl;
+    cout<<s.size()<<endl;
+    cout<<!s.empty()<<endl;
+
+    set<int> s1;
+    for(auto p:s)
+    {
+        s1.insert(p);
+    }
+
+    auto lol =s1.lower_bound(24);
+    if(lol!=s1.end() && *lol==24)
+        cout<<"YES"<<endl;
+    else
+        cout<<"NO"<<endl;
+    
+    auto up1=s1.upper_bound(50);
+    if(up1!=s1.end())
+        cout<<*up<<endl;
+    
+    cout<<*s1.begin()<<endl;
+    cout<<*s1.rbegin()<<endl;
+
+    auto k=s1.begin();
+    k++;
+    cout<<*k<<endl;
+
+    auto l=s1.rbegin();
+    l--;
+    cout<<*l<<endl;
+
+    cout<<s1.size()<<endl;
+
+    cout<<!s1.empty()<<endl;
+
+    s1.erase(50);
+    for(auto p:s1)
+    cout<<p<<" ";
+
+    cout<<endl;
+
+    s1.insert(50);
+    s1.erase(s1.begin());
+    
+    for(auto p:s1)
+    cout<<p<<" ";
+
+    cout<<endl;
+
+}
