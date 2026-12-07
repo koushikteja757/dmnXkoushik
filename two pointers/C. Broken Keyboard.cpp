@@ -8,21 +8,29 @@ int main()
     int t; cin>>t;
     while(t--)
     {
-        string s;
-        cin>>s;
-        char c=s[0];
-        int h=0;
-        set<char> set;
-        for(int i=0;i<s.size();i++)
+        string str;
+        cin>>str;
+        set<char> s;
+        int count = 0;
+        int j=0;
+        for(int i=0;i<(int)str.size();i++)
         {
-            if(s[i]==c)
-                h++;
-            else
-            {
-                if(h%2!=0)
-                    set.insert(s[i]);
-                h=0;
-            }
+            j=i;
+           while(str[j]==str[i])
+           {
+                j++;
+                count++;
+           }
+           i=j-1;
+           if(count % 2!=0)
+           {
+            s.insert(str[j-1]);
+           }
+           count=0;
         }
+
+        for(char c: s)
+            cout<<c;
+        cout<<endl;
     }
 }

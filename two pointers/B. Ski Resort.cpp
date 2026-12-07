@@ -1,55 +1,37 @@
-    #include <bits/stdc++.h>
-    using namespace std;
-    int func(int n,int k)
+#include <bits/stdc++.h>
+using namespace std;
+#define ll long long int 
+int main()
+{
+    ios_base::sync_with_stdio(false);
+    cin.tie(NULL);
+ 
+    ll t; cin>>t;
+    while(t--)
     {
-        int s=0;
-        while(n>0)
+        ll n,k,q;
+        cin>>n>>k>>q;
+        vector<ll> v(n);
+        for(ll i=0;i<n;i++)
+            cin>>v[i];
+        ll c=0;
+        ll sum=0;
+
+        v.push_back(q+1);
+        for(ll i=0;i<v.size();i++)
         {
-            s+=n-1;
-        }
-        return s;
-    }
-    int main()
-    {
-        ios_base::sync_with_stdio(false);
-        cin.tie(NULL);
-    
-        int t; cin>>t;
-        while(t--)
-        {
-            int n,k,q;
-            cin>>n>>k>>q;
-            vector<int> v(n);
-            for(int i=0;i<n;i++)
-                cin>>v[i];
-            vector<int> vec(n),ma;
-            for(int i=0;i<n;i++)
+            if(v[i]<=q)
+                c++;
+            else
             {
-                if(v[i]<=q)
-                    vec.push_back(0);
-                else
-                    vec.push_back(1);
-            }
-            vec.push_back(1);
-            int c=0,s=0;
-            for(int i=0;i<vec.size();i++)
-            {
-                if(vec[i]==0)
-                    c++;
-                else
+                if(c>=k)
                 {
-                    ma.push_back(c);
-                    c=0;
+                    c=c-k+1;
+                    sum+=c*(c+1)/2;
                 }
+                c=0;
             }
-            sort(ma.begin(),ma.end());
-            for(int i=0;i<ma.size();i++)
-            {
-                if(ma[i]>=k)
-                {
-                    s+=func(ma[i],k);
-                }
-            }
-            cout<<s<<endl;
         }
+        cout<<sum<<endl;
     }
+}
